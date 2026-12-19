@@ -3,45 +3,62 @@
 using namespace std;
 
 int solution(vector<int> bandage, int health, vector<vector<int>> attacks) {
-    int t = bandage[0];
-    int s = bandage[1];
-    int p = bandage[2];
-   
-    int cur_heal = health;
-    int max_time = attacks.back()[0];
-    int conti = 0;
+    int att_time = bandage[0];
+    int per_heal = bandage[1];
+    int plus_heal = bandage[2];
+    
+    int n = attacks.size();
+    int cur_health = health;
     int idx =0;
+    int conti =0;
     
-    
-    for(int i = 1; i<= max_time; i++){
-        if(i == attacks[idx][0]){
-            cur_heal -= attacks[idx][1];
-            conti = 0;
-            idx++;
-            if(cur_heal <= 0) return -1;
-        }
-        else{
-            cur_heal += s;
-            conti++;
-            if(conti == t) {
-                cur_heal += p;
+    for(int i=1; i<=attacks[n-1][0]; i++){
+            if(attacks[idx][0] == i) {
+                cur_health -= attacks[idx][1]; 
+                idx++;
                 conti = 0;
+                if(cur_health <= 0) return -1;
             }
-            if(cur_heal > health) cur_heal = health;
-        }
+        
+             else {
+                cur_health += per_heal;
+                conti++;
+                if(conti == att_time) {
+                    cur_health += plus_heal;
+                    conti =0;
+                }
+            }
+        
+        
+            if(cur_health >= health) {
+                cur_health = health;
+                continue;
+            }
+           
+        
+        
     }
-    return cur_heal;
+    return cur_health;
     
 }
 
-/*
 
-이번 초에 공격이 있나?
-├─ 있음 → 체력 -= 피해, 연속 = 0, 체력 <= 0이면 -1 반환
-└─ 없음 → 체력 += s, 연속++
-          연속 == t면 체력 += p, 연속 = 0
-          체력을 최대 체력으로 자르기
-          
-          
-이걸 그 공식에 대입을 해보면....일단 구현하라는데로 하면 되고 과거의 기록은 굳이? 그냥 계속 이끌면 되는거니까ㅣ
+/*
+    t초 동안 붕대
+    1초마다 x체력 회복
+    
+    t초 연속으로 붕대를 감는데 성공 -> y체력 회복
+    
+    최대 체력보다 더 회복은 불가능.
+    
+    5,1,5 시전 시간, 초당 회복량, 추가 회복량
+    공격시간, 피해량
+    
+    2초 시간 10피해, 5초 시전, 1초 동안 1 회복, 5 추가 
+    
+    현재 체력 2초 지남 -> 10 피해
+    현재 체력 1씩 오르고 
+    
+    
+
 */
