@@ -1,34 +1,34 @@
 #include <iostream>
-#define ll long long
+#include <vector>
+#include <queue>
 using namespace std;
-//파라메트릭 서치
 
-int n,m,tree[1000001];
+int n,m;
+vector<int> arr;
 
-bool T(int mid){
-    ll ans = 0;
-    for(int i = 0; i<n; i++){
-        if(tree[i] > mid) ans += (tree[i] - mid);
-    }
-    return ans >= m;
+bool ok(long long mid){
+    long long sum = 0;
+    for(int i=0; i<n; i++)
+        if(arr[i] > mid) sum += arr[i] - mid;
+    return sum >= m;
 }
 
 int main(){
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
+    cin >> n >> m;
+    arr.resize(n);
     
-    cin >> n >>m;
-    int low = 0; int high = 0;
-    for(int i = 0; i<n; i++) {
-        cin >> tree[i];
-        if(tree[i] > high) high = tree[i];
+    for(int i =0; i<n; i++){
+        cin >> arr[i];
     }
-    high ++;
     
-    while(low + 1 < high){
-        int mid = (high+low)/2;
-        if(T(mid)) low = mid;
-        else high = mid;
+    long long ans = 0;
+    long long lo = 0, hi = 1e9;
+    while(lo <= hi){
+        long long mid = (hi + lo) / 2;
+        if(ok(mid)) {ans = mid; lo = mid+1;}
+        else hi = mid - 1;
     }
-    cout << low << "\n";
+    
+    cout << ans;
+    return 0;
 }
